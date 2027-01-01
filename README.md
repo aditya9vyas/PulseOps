@@ -1,5 +1,7 @@
 # PulseOps
 
+[Open the live dashboard](https://pulseops.aditya9vyassuas.workers.dev/) · Public status requires no sign-in.
+
 Monitor HTTPS services, investigate outages and share live availability with a team.
 
 The public page shows real HTTP results for selected services. Sign in with an owner key to add private or public monitors, delete monitors and issue revocable read-only viewer keys. Viewers can see private URLs, so keep credentials out of monitor URLs. Access keys are held in session storage. Browser alerts require permission and an open tab.
