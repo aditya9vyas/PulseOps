@@ -1,0 +1,7 @@
+node_modules/
+public/icons.js
+*.db*
+.env*
+.DS_Store
+.git
+.wrangler/

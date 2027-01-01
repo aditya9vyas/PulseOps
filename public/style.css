@@ -1,0 +1,299 @@
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: #0a101b;
+  color: #f1f6ff;
+  font:
+    15px system-ui,
+    sans-serif;
+  --line: #263245;
+  --green: #4ce1b4;
+  --soft: #99aac2;
+}
+.wrap {
+  width: min(1100px, 92%);
+  margin: auto;
+}
+header {
+  background: #101825;
+  border-bottom: 1px solid var(--line);
+}
+header .wrap,
+aside,
+nav,
+strong,
+button,
+.row,
+.banner,
+footer {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+header .wrap {
+  height: 76px;
+  gap: 48px;
+}
+strong {
+  font-size: 21px;
+  letter-spacing: -0.7px;
+}
+b {
+  display: grid;
+  place-items: center;
+  background: var(--green);
+  color: #06281f;
+  padding: 6px;
+  border-radius: 10px;
+}
+svg {
+  width: 18px;
+  height: 18px;
+}
+b svg {
+  width: 23px;
+  height: 23px;
+}
+button,
+input {
+  font: inherit;
+  color: inherit;
+  background: #151f30;
+  padding: 11px 16px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+}
+button {
+  cursor: pointer;
+  font-size: 14px;
+  justify-content: center;
+  font-weight: 500;
+}
+button:hover {
+  background: #202d41;
+}
+nav button {
+  background: none;
+  border: 0;
+  color: var(--soft);
+}
+.selected {
+  color: var(--green);
+  background: #15302e;
+}
+aside,
+.banner span {
+  margin-left: auto;
+}
+.row,
+footer {
+  justify-content: space-between;
+  margin: 19px 0;
+}
+.title {
+  margin: 46px 0 26px;
+}
+small,
+a {
+  color: var(--green);
+  letter-spacing: 1.7px;
+  font-weight: 600;
+  font-size: 11px;
+}
+h1,
+h2,
+h3 {
+  margin: 0;
+  letter-spacing: -0.7px;
+}
+h1 {
+  font-size: 34px;
+  margin-top: 6px;
+}
+.banner {
+  background: #0e2928;
+  color: var(--green);
+  border: 1px solid #1a4942;
+  border-radius: 12px;
+  padding: 18px 22px;
+  font-weight: 600;
+}
+.bad,
+.Down {
+  color: #ff9298;
+  background: #392331;
+  border-color: #71353c;
+}
+span,
+p,
+footer {
+  font-size: 13px;
+  color: var(--soft);
+  font-weight: 400;
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  margin: 20px 0 36px;
+}
+article,
+dialog {
+  border: 1px solid var(--line);
+  background: #111a29;
+  border-radius: 14px;
+  padding: 22px;
+}
+.grid article {
+  color: var(--soft);
+  font-size: 14px;
+}
+article svg {
+  vertical-align: middle;
+  margin-right: 10px;
+  color: #88abf8;
+}
+h2 {
+  color: white;
+  font-size: 30px;
+  margin-top: 16px;
+  font-variant-numeric: tabular-nums;
+}
+.list {
+  padding: 0;
+  overflow: hidden;
+}
+.list p {
+  margin: 24px;
+}
+.service {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1.5fr 75px 2fr 0.65fr 0.65fr 20px;
+  gap: 22px;
+  background: none;
+  border: 0;
+  text-align: left;
+  padding: 23px;
+  border-radius: 0;
+}
+.service + .service {
+  border-top: 1px solid var(--line);
+}
+.service strong {
+  font-size: 16px;
+  letter-spacing: 0;
+  overflow-wrap: anywhere;
+}
+.service span {
+  display: block;
+  margin-top: 5px;
+  font-size: 12px;
+}
+em {
+  border-radius: 30px;
+  padding: 5px 10px;
+  font: 500 12px system-ui;
+  justify-self: start;
+}
+.Up {
+  color: var(--green);
+  background: #12352f;
+}
+.bars {
+  display: flex;
+  gap: 3px;
+}
+.bars i {
+  background: #29374d;
+  flex: 1;
+  height: 32px;
+  border-radius: 3px;
+}
+.bars .ok,
+.primary {
+  background: var(--green);
+  color: #082721;
+}
+.primary:hover {
+  background: #80f6d1;
+}
+.bars .fail {
+  background: #fb7385;
+}
+footer {
+  margin-top: 48px;
+  border-top: 1px solid var(--line);
+  padding: 22px 0;
+}
+dialog {
+  color: inherit;
+  width: min(420px, 94%);
+  overflow-wrap: anywhere;
+}
+dialog::backdrop {
+  background: #040915bd;
+}
+label,
+input:not([type="checkbox"]) {
+  display: block;
+  width: 100%;
+  margin: 10px 0 18px;
+}
+#error {
+  color: #ff9298;
+}
+@media (max-width: 800px) {
+  header .wrap {
+    flex-wrap: wrap;
+    height: auto;
+    gap: 12px;
+    padding: 15px 0;
+  }
+  nav {
+    order: 3;
+    width: 100%;
+  }
+  .grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  .service {
+    grid-template-columns: 1fr auto auto;
+    gap: 12px;
+    padding: 16px;
+  }
+  .bars {
+    grid-column: 1/-1;
+    grid-row: 2;
+  }
+  .service svg {
+    display: none;
+  }
+  .service div:nth-child(5) {
+    grid-column: 3;
+  }
+  h1,
+  h2 {
+    font-size: 24px;
+  }
+  .grid article {
+    padding: 14px;
+    font-size: 12px;
+  }
+  .title {
+    margin-top: 28px;
+  }
+  button {
+    padding: 10px;
+  }
+  .banner {
+    font-size: 14px;
+    padding: 14px;
+  }
+  .banner span {
+    font-size: 11px;
+  }
+}

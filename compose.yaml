@@ -1,0 +1,14 @@
+services:
+  app:
+    build: .
+    restart: unless-stopped
+    ports: ["127.0.0.1:3000:3000"]
+    environment:
+      REDIS_URL: redis://redis:6379
+      OWNER_KEY: ${OWNER_KEY:?Set a random OWNER_KEY}
+    volumes: ["data:/data"]
+    depends_on: [redis]
+  redis:
+    image: redis:7-alpine
+volumes:
+  data:
