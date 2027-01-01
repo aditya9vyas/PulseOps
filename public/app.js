@@ -104,7 +104,7 @@ function draw() {
        ? `<article>${i.map((x) => `<div class="row"><div>${esc(m.find((y) => y.id === x.mid)?.name)}<p>${new Date(x.start).toLocaleString()} · ${x.code ? "HTTP " + x.code : "Connection failed"}</p></div>${x.end ? "Recovered " + time(x.end) : "Ongoing"}</div>`).join("") || "No incidents recorded."}</article>`
        : `<article>${team.map((x, j) => `<div class="row">${esc(x.name)}${x.name === "Owner" ? "Administrator" : `<button data-revoke="${j}">Revoke viewer</button>`}</div>`).join("")}</article>`
  }
- <footer>PulseOps &nbsp; / &nbsp; HTTPS monitoring <a href="https://github.com/aditya9vyas/PulseOps">GitHub ↗</a></footer></section>`;
+ <footer>PulseOps &nbsp; / &nbsp; HTTPS monitoring <a href="https://github.com/aditya9vyas/PulseOps">GitHub ↗</a><a href="https://echoqueue-desk.aditya9vyassuas.workers.dev/issue/pulseops" target="_blank" rel="noopener noreferrer">Report an issue</a></footer></section>`;
   lucide.createIcons();
 }
 function modal(title, body, submit = "") {
