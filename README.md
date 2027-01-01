@@ -34,3 +34,5 @@ Open http://127.0.0.1:3000 and use the first-run key printed in the terminal. Lo
 5. Sign in, add an HTTPS endpoint and wait for the scheduled run.
 
 To enable GitHub Actions tests, place ci.yml.example at .github/workflows/ci.yml. Deployment uses Wrangler separately. The hosted app uses D1 and Cloudflare scheduling directly, with no Redis or Docker service required.
+
+An authenticated owner can run the hosted checks on demand by posting `{"action":"check"}` to `/api` with the owner access key in the Authorization header.

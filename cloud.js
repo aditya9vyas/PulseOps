@@ -121,6 +121,9 @@ export default {
       if (["add", "invite"].includes(a.action) && (!name || name.length > 45))
         throw Error();
       switch (a.action) {
+        case "check":
+          await poll(env);
+          break;
         case "add": {
           const result = await db
             .prepare(
