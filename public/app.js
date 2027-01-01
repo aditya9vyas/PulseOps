@@ -31,12 +31,27 @@ let data,
   tab = "Overview",
   watch = false,
   previous = new Set();
+function latency(checks) {
+  const recent = checks.slice(-48);
+  if (!recent.length) return "";
+  const peak = Math.max(1, ...recent.map((c) => c.ms || 0));
+  return `<p>Response time · peak ${peak} ms</p><svg class="plot" viewBox="0 0 336 72" role="img" aria-label="Recent response times">${recent
+    .map((c, j) => {
+      const h = Math.max(3, Math.round((70 * (c.ms || 0)) / peak));
+      return `<rect x="${(48 - recent.length + j) * 7}" y="${72 - h}" width="5" height="${h}" rx="2" fill="${c.ok ? "#4ce1b4" : "#fb7385"}"><title>${time(c.time)} · ${c.ms ?? "—"} ms</title></rect>`;
+    })
+    .join("")}</svg>`;
+}
+const stale = (c) => Date.now() - c.time > 12 * 60000;
+dialog.addEventListener("close", () => {
+  if (!dialog.open) dialog.replaceChildren();
+});
 function draw() {
   let { monitors: m, incidents: i, user, team } = data;
   const admin = user === "Owner",
     all = m.flatMap((x) => x.checks),
     active = i.filter((x) => !x.end),
-    up = m.filter((x) => x.checks.at(-1)?.ok).length;
+    up = m.filter((x) => x.checks.at(-1)?.ok && !stale(x.checks.at(-1))).length;
   const tabs = ["Overview", "Incidents", ...(admin ? ["Team"] : [])];
   if (!tabs.includes(tab)) tab = "Overview";
   const status = !m.length
@@ -66,7 +81,13 @@ function draw() {
      .map((x) => {
        const c = x.checks,
          last = c.at(-1),
-         state = !last ? "Pending" : last.ok ? "Up" : "Down";
+         state = !last
+           ? "Pending"
+           : stale(last)
+             ? "Stale"
+             : last.ok
+               ? "Up"
+               : "Down";
        return `<button class="service" data-id="${x.id}"><div><strong>${esc(x.name)}</strong><span>${last ? "Checked " + age(last.time) : "Waiting for first check"}</span></div><em class="${state}">${state}</em><div class="bars">${Array.from(
          { length: 48 },
          (_, j) => {
@@ -127,7 +148,7 @@ main.onclick = async (e) => {
   }
   if (act === "login" && key) {
     key = "";
-    sessionStorage.clear();
+    delete sessionStorage.keyValue;
     return refresh();
   }
   if (act === "share") {
@@ -156,7 +177,7 @@ main.onclick = async (e) => {
     act = "remove";
     modal(
       m.name,
-      `<p>${esc(m.url || "Recent HTTPS checks")}</p>${
+      `<p>${esc(m.url || "Recent HTTPS checks")}</p>${latency(m.checks)}${
         m.checks
           .slice(-10)
           .reverse()

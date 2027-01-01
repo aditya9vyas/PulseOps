@@ -297,3 +297,12 @@ input:not([type="checkbox"]) {
     font-size: 11px;
   }
 }
+.plot {
+  width: 100%;
+  height: auto;
+  background: #0a101b;
+  border-radius: 6px;
+}
+.Stale {
+  color: #ffd680;
+}
